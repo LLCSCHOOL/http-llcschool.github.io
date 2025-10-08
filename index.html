@@ -4,21 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>LLC - Leader Learning Center</title>
-
-  <!-- خط عربي أنيق -->
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
       --blue:#e9f4ff;
-      --accent:#2166a5; /* أزرق داكن للعناوين */
-      --gold:#c79b3d;   /* ذهبي */
+      --accent:#2166a5;
+      --gold:#c79b3d;
       --card-bg: rgba(255,255,255,0.92);
       --muted:#6b6f76;
-      --glass: rgba(255,255,255,0.6);
     }
     *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:"Tajawal",sans-serif;direction:rtl;background:linear-gradient(160deg,var(--blue),#fff 55%);color:#222;-webkit-font-smoothing:antialiased}
+    html,body{
+      height:100%;margin:0;font-family:"Tajawal",sans-serif;direction:rtl;
+      background:linear-gradient(160deg,var(--blue),#fff 55%);
+      color:#222;-webkit-font-smoothing:antialiased
+    }
     a{color:inherit}
     header{
       position:sticky;top:0;z-index:1000;
@@ -27,61 +28,36 @@
       border-bottom: 1px solid rgba(0,0,0,0.06);
       padding:14px 18px; display:flex; align-items:center; justify-content:center;
     }
-    /* Logo */
     .logo-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
     .logo-wrap img{width:110px;height:110px;object-fit:contain;border-radius:50%;box-shadow:0 6px 18px rgba(33,102,165,0.12)}
     .logo-wrap h1{margin:0;font-size:20px;color:var(--accent);font-weight:700}
-    /* Top icons */
     .top-icons{position:absolute; left:18px; top:18px; display:flex; gap:10px; align-items:center}
     .icon-btn{background:var(--card-bg);border-radius:10px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,0.06);cursor:pointer;border:1px solid rgba(0,0,0,0.04);display:inline-flex;align-items:center;justify-content:center}
     .icon-btn:hover{transform:translateY(-3px);transition:0.18s}
     .hamburger{font-size:20px}
     .bell{font-size:18px;color:var(--gold)}
-    /* Sidebar */
     .sidebar{position:fixed;top:0;right:-320px;width:320px;height:100%;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));box-shadow:-18px 0 40px rgba(0,0,0,0.08);padding:28px;transition:right .35s ease;z-index:1500;border-left:1px solid rgba(0,0,0,0.04)}
     .sidebar.open{right:0}
     .sidebar h3{margin:0;color:var(--accent);font-size:18px}
     .sidebar ul{list-style:none;padding:12px 0 0;margin:14px 0 0;display:flex;flex-direction:column;gap:12px}
     .sidebar a{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;text-decoration:none;color:#123;font-weight:600}
     .sidebar a:hover{background:linear-gradient(90deg,rgba(198,155,61,0.08),rgba(33,102,165,0.04))}
-    /* Page sections */
     main{max-width:1000px;margin:26px auto;padding:0 18px 80px}
     .card{background:var(--card-bg);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 8px 24px rgba(31,45,61,0.04);border:1px solid rgba(0,0,0,0.04)}
     .lead{color:var(--muted);line-height:1.7;font-size:16px}
     .tagline{margin-top:12px;font-size:22px;color:var(--accent);font-weight:700;text-align:center}
-    /* Materials/prices */
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
     .box{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.55));border:1px solid rgba(0,0,0,0.04)}
     .box h4{margin:0 0 8px;color:var(--accent)}
     .price{font-weight:700;color:var(--accent);margin-top:8px}
     .special{background:linear-gradient(90deg,#fff8ec,#fff9f0);border-left:4px solid var(--gold)}
-    /* Contact/map/comments */
-    .contact-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-    .contact-info{flex:1;min-width:240px}
-    .contact-info p{margin:8px 0;color:var(--muted)}
-    .map-wrap{flex:1;min-width:260px}
-    iframe{width:100%;height:220px;border-radius:12px;border:0}
-    /* Comments */
-    .comments{margin-top:12px}
-    .comment-form{display:flex;flex-direction:column;gap:8px}
-    .comment-form input,.comment-form textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:14px}
-    .btn{background:var(--accent);color:#fff;padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
-    .btn.gold{background:var(--gold);color:#111}
-    .comment-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
-    .comment-item{padding:12px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.96));border:1px solid rgba(0,0,0,0.04)}
-    .meta{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-    .delete-btn{background:transparent;border:0;color:#c33;cursor:pointer;font-weight:700}
-    /* floating socials */
     .socials{position:fixed;left:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:1100}
     .socials a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
     .wa{background:#25d366}
     .fb{background:#1877f2}
     .ig{background:linear-gradient(45deg,#fccc63,#d6249f)}
     .socials a:hover{transform:translateY(-4px);transition:0.18s}
-    /* responsive */
     @media(max-width:720px){
-      .top-icons{left:10px;top:12px}
-      .logo-wrap img{width:90px;height:90px}
       .sidebar{width:100%;right:-100%}
     }
   </style>
@@ -91,20 +67,13 @@
   <!-- Header -->
   <header>
     <div class="top-icons">
-      <div class="icon-btn" id="adminBtn" title="تسجيل المسؤول (عرض/إخفاء حذف التعليقات)">
-        🔒
-      </div>
-      <div class="icon-btn bell" id="bellBtn" title="التسجيل - افتح واتساب">
-        🔔
-      </div>
-      <div class="icon-btn" id="hambBtn" title="القائمة">
-        <span class="hamburger">☰</span>
-      </div>
+      <div class="icon-btn" id="adminBtn" title="تسجيل المسؤول">🔒</div>
+      <div class="icon-btn bell" id="bellBtn" title="التسجيل - واتساب">🔔</div>
+      <div class="icon-btn" id="hambBtn" title="القائمة"><span class="hamburger">☰</span></div>
     </div>
 
-    <div class="logo-wrap" aria-hidden="false">
-      <!-- غيّر هذا المسار إلى مكان اللوغو الحقيقي إن لزم -->
-      <img src="logo.jpg" alt="LLC Logo" id="siteLogo">
+    <div class="logo-wrap">
+      <img src="FB_IMG_1759927228774.jpg" alt="LLC Logo" id="siteLogo">
       <h1>LLC - Leader Learning Center</h1>
       <div class="lead">مركز تعليمي متخصص في دروس الدعم واللغات — النجاح يبدأ هنا</div>
     </div>
@@ -114,12 +83,12 @@
   <aside class="sidebar" id="sidebar">
     <h3>القائمة</h3>
     <ul>
-      <li><a href="#about">عن المدرسة <span>🏫</span></a></li>
-      <li><a href="#materials">الأسعار والمواد <span>📚</span></a></li>
-      <li><a href="#branches">الفروع <span>📍</span></a></li>
-      <li><a href="#contact">اتصل بنا <span>☎</span></a></li>
-      <li><a href="#comments">التعليقات <span>💬</span></a></li>
-      <li><a href="#" id="registerLink">التسجيل (واتساب) <span>🔔</span></a></li>
+      <li><a href="#about">عن المدرسة 🏫</a></li>
+      <li><a href="#materials">الأسعار والمواد 📚</a></li>
+      <li><a href="#branches">الفروع 📍</a></li>
+      <li><a href="#contact">اتصل بنا ☎</a></li>
+      <li><a href="#comments">التعليقات 💬</a></li>
+      <li><a href="#" id="registerLink">التسجيل (واتساب) 🔔</a></li>
     </ul>
   </aside>
 
@@ -127,44 +96,18 @@
     <!-- About -->
     <section id="about" class="card">
       <h2 style="color:var(--accent);margin:0 0 8px">عن المدرسة</h2>
-      <p class="lead">
-        LLC - Leader Learning Center هو مركز تعليمي حديث متخصص في تقديم دروس الدعم لجميع المستويات الدراسية،
-        باعتماد أساليب تفاعلية حديثة لتطوير قدرات التلميذ على الفهم والتحليل والتعبير باللغات المختلفة.
-        هدفنا هو بناء تلاميذ متفوقين أكاديميًا وواثقين في أنفسهم.
-      </p>
+      <p class="lead">LLC - Leader Learning Center هو مركز تعليمي حديث متخصص في تقديم دروس الدعم لجميع المستويات الدراسية...</p>
       <div class="tagline">LLC - النجاح بين يديك ✨</div>
     </section>
 
-    <!-- Materials & Prices -->
+    <!-- Prices -->
     <section id="materials" class="card">
       <h2 style="color:var(--accent);margin:0 0 12px">المواد واللغات والأسعار</h2>
-
       <div class="grid">
-        <div class="box">
-          <h4>المواد الدراسية</h4>
-          <p>الرياضيات<br>اللغة العربية<br>اللغة الفرنسية<br>الفيزياء<br>العلوم</p>
-        </div>
-
-        <div class="box">
-          <h4>اللغات</h4>
-          <p>الإنجليزية<br>الفرنسية<br>الإسبانية</p>
-        </div>
-
-        <div class="box">
-          <h4>الأسعار</h4>
-          <p>الابتدائي العمومي: <strong>150 درهم</strong> للمادة<br>
-             الابتدائي الخصوصي: <strong>200 درهم</strong> للمادة<br>
-             الجذع المشترك: <strong>200 درهم</strong> للمادة<br>
-             الأولى باك: <strong>200 درهم</strong> للمادة<br>
-             الثانية باك: <strong>250 درهم</strong> للمادة
-          </p>
-        </div>
-
-        <div class="box special">
-          <h4>العروض والرسوم</h4>
-          <p><strong>عرض خاص للثانية باكالوريا:</strong> 3 مواد = <strong>600 درهم</strong></p>
-          <p><strong>رسوم التسجيل:</strong> 100 درهم (ضرورية)</p>
-        </div>
+        <div class="box"><h4>المواد الدراسية</h4><p>الرياضيات<br>اللغة العربية<br>اللغة الفرنسية<br>الفيزياء<br>العلوم</p></div>
+        <div class="box"><h4>اللغات</h4><p>الإنجليزية<br>الفرنسية<br>الإسبانية</p></div>
+        <div class="box"><h4>الأسعار</h4><p>الابتدائي العمومي: <strong>150 درهم</strong><br>الابتدائي الخصوصي: <strong>200 درهم</strong><br>الجذع المشترك: <strong>200 درهم</strong><br>الأولى باك: <strong>200 درهم</strong><br>الثانية باك: <strong>250 درهم</strong></p></div>
+        <div class="box special"><h4>العروض والرسوم</h4><p><strong>عرض خاص:</strong> 3 مواد = 600 درهم<br><strong>رسوم التسجيل:</strong> 100 درهم</p></div>
       </div>
     </section>
 
@@ -177,187 +120,58 @@
       </div>
     </section>
 
-    <!-- Contact (section 5) -->
+    <!-- Contact -->
     <section id="contact" class="card">
-      <h2 style="color:var(--accent);margin:0 0 8px">لمزيد من المعلومات المرجو الاتصال بنا</h2>
-      <div class="contact-row">
-        <div class="contact-info">
-          <p>📞 الهاتف: <a href="tel:+212681018261">+212 681-018261</a></p>
-          <p>✉ البريد الإلكتروني: <a href="mailto:leaderlearningcenter@gmail.com">leaderlearningcenter@gmail.com</a></p>
-          <p style="margin-top:10px;color:var(--muted)">📍 زورونا في أحد فروعنا بالرحمة - دار بوعزة - الدار البيضاء</p>
-        </div>
-        <div class="map-wrap">
-          <div style="font-size:14px;color:var(--muted);margin-bottom:6px">خريطة مصغرة (اضغط للتكبير)</div>
-          <!-- Small preview iframe; المستخدم يمكن التكبير داخل الإطار -->
-          <iframe id="miniMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.5429496205!2d-7.685!3d33.501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDMwJzAzLjYiTiA3wrA0MScwNi4wIlc!5e0!3m2!1sar!2sma!4v1696863489467!5m2!1sar!2sma" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
+      <h2 style="color:var(--accent);margin:0 0 8px">اتصل بنا</h2>
+      <p>📞 <a href="tel:+212681018261">+212 681-018261</a></p>
+      <p>✉ <a href="mailto:leaderlearningcenter@gmail.com">leaderlearningcenter@gmail.com</a></p>
     </section>
 
-    <!-- Map (section 6) - a slightly larger real map if user clicks to expand (we placed small above; here optional larger view area) -->
-    <section id="map" class="card" style="display:none;">
-      <h2 style="color:var(--accent);margin:0 0 8px">موقعنا على الخريطة</h2>
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.5429496205!2d-7.685!3d33.501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDMwJzAzLjYiTiA3wrA0MScwNi4wIlc!5e0!3m2!1sar!2sma!4v1696863489467!5m2!1sar!2sma" height="380" style="border-radius:12px;"></iframe>
-      <p style="text-align:center;margin-top:10px">📍 زورونا في أحد فروعنا بالرحمة - الدار البيضاء</p>
-    </section>
-
-    <!-- Comments (section 7 - LAST) -->
+    <!-- Comments -->
     <section id="comments" class="card">
       <h2 style="color:var(--accent);margin:0 0 8px">التعليقات</h2>
-      <p class="lead">يمكن لأي زائر ترك تعليق مع اسمه وبريده الإلكتروني. التعليقات تحفظ محليًا ويمكن للمدير حذف أي تعليق.</p>
-
+      <p class="lead">يمكن لأي زائر ترك تعليق...</p>
       <div class="comment-form">
-        <input type="text" id="cName" placeholder="الاسم" />
-        <input type="email" id="cEmail" placeholder="البريد الإلكتروني" />
+        <input type="text" id="cName" placeholder="الاسم">
+        <input type="email" id="cEmail" placeholder="البريد الإلكتروني">
         <textarea id="cText" rows="4" placeholder="اكتب تعليقك هنا"></textarea>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" id="addCommentBtn">أرسل التعليق</button>
-          <button class="btn gold" id="clearCommentsBtn" title="أنت فقط تستطيع مسح كل التعليقات بعد تسجيل الدخول">مسح للمدير</button>
-        </div>
+        <button class="btn" id="addCommentBtn">أرسل</button>
       </div>
-
-      <div class="comment-list" id="commentList"></div>
+      <div id="commentList"></div>
     </section>
-
   </main>
 
-  <!-- Floating social buttons -->
-  <div class="socials" aria-hidden="false">
-    <a class="wa" href="https://wa.me/212681018261" target="_blank" title="واتساب">💬</a>
-    <a class="fb" href="https://www.facebook.com/share/1S1DgQh6rT/" target="_blank" title="فيسبوك">f</a>
-    <a class="ig" href="https://www.instagram.com/llc.casa?igsh=MWQ1ODNyb2RibDlvbw==" target="_blank" title="انستغرام">📷</a>
+  <!-- Socials -->
+  <div class="socials">
+    <a class="wa" href="https://wa.me/212681018261" target="_blank">💬</a>
+    <a class="fb" href="https://www.facebook.com/share/1S1DgQh6rT/" target="_blank">f</a>
+    <a class="ig" href="https://www.instagram.com/llc.casa?igsh=MWQ1ODNyb2RibDlvbw==" target="_blank">📷</a>
   </div>
 
-  <footer style="text-align:center;padding:18px 8px;background:transparent;color:var(--muted);font-size:13px">
-    © <span id="year"></span> LLC - Leader Learning Center | جميع الحقوق محفوظة
+  <footer style="text-align:center;padding:18px 8px;color:var(--muted);font-size:13px">
+    © <span id="year"></span> LLC - Leader Learning Center
   </footer>
 
 <script>
-/* ============================
-  ضبطات سريعة — عدل هنا عند الحاجة
-============================*/
-const ADMIN_PASSWORD = 'llcadmin'; // غيّر كلمة المرور هنا فورًا لكلمة آمنة خاصة بك
-const WHATSAPP_NUMBER = '212681018261'; // استخدام الرقم المعرّف مسبقًا
-const WHATSAPP_MESSAGE = encodeURIComponent('السلام عليكم، أريد معلومات أكثر عن LLC - Leader Learning Center.');
-
-/* ============================
-  وظائف القائمة والجرس
-============================*/
 const sidebar = document.getElementById('sidebar');
-document.getElementById('hambBtn').addEventListener('click', ()=> sidebar.classList.toggle('open'));
-document.getElementById('registerLink').addEventListener('click', (e)=>{
-  e.preventDefault();
-  window.open(https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}, '_blank');
-});
-document.getElementById('bellBtn').addEventListener('click', ()=> {
-  window.open(https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}, '_blank');
+const hambBtn = document.getElementById('hambBtn');
+
+hambBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
+
+// إغلاق القائمة عند الضغط على أي رابط بداخلها
+sidebar.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click', ()=> sidebar.classList.remove('open'));
 });
 
-/* admin login button */
-let admin = false;
-document.getElementById('adminBtn').addEventListener('click', ()=>{
-  const pass = prompt('أدخل كلمة مرور المدير لتفعيل أدوات الإدارة:');
-  if(pass === ADMIN_PASSWORD){
-    admin = true;
-    alert('تم تسجيل الدخول كمدير — يمكنك الآن حذف التعليقات.');
-    renderComments();
-  } else {
-    alert('كلمة المرور غير صحيحة.');
+// إغلاق القائمة عند الضغط خارجها
+document.addEventListener('click', (e)=>{
+  if(!sidebar.contains(e.target) && !hambBtn.contains(e.target)){
+    sidebar.classList.remove('open');
   }
 });
 
-/* ============================
-  التعليقات (localStorage)
-============================*/
-const commentKey = 'llc_comments_v1';
-const addBtn = document.getElementById('addCommentBtn');
-const clearBtn = document.getElementById('clearCommentsBtn');
-
-function getComments(){ try{ return JSON.parse(localStorage.getItem(commentKey) || '[]'); } catch(e){ return [] } }
-function saveComments(arr){ localStorage.setItem(commentKey, JSON.stringify(arr)); }
-
-function renderComments(){
-  const list = document.getElementById('commentList');
-  list.innerHTML = '';
-  const comments = getComments().slice().reverse(); // أحدث أولاً
-  if(comments.length === 0){
-    list.innerHTML = '<div style="color:'+getComputedStyle(document.documentElement).getPropertyValue('--muted')+'">لا توجد تعليقات بعد.</div>';
-    return;
-  }
-  comments.forEach(c=>{
-    const item = document.createElement('div');
-    item.className = 'comment-item';
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    meta.innerHTML = `<div><strong>${escapeHtml(c.name)}</strong> — <span style="color:var(--muted)">${escapeHtml(c.email)}</span></div>
-                      <div style="font-size:12px;color:var(--muted)">${new Date(c.time).toLocaleString('ar-EG')}</div>`;
-    item.appendChild(meta);
-    const body = document.createElement('div');
-    body.innerHTML = <div style="white-space:pre-wrap">${escapeHtml(c.text)}</div>;
-    item.appendChild(body);
-    // delete button visible only to admin (client-side)
-    if(admin){
-      const del = document.createElement('button');
-      del.className = 'delete-btn';
-      del.textContent = 'حذف';
-      del.title = 'حذف التعليق';
-      del.addEventListener('click', ()=>{
-        if(confirm('هل تريد حقاً حذف هذا التعليق؟')){
-          deleteComment(c.id);
-        }
-      });
-      const metaRight = meta.querySelector('div:last-child');
-      meta.appendChild(del);
-    }
-    list.appendChild(item);
-  });
-}
-
-function addComment(name,email,text){
-  const arr = getComments();
-  const id = 'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
-  arr.push({id,name,email,text,time:Date.now()});
-  saveComments(arr);
-  renderComments();
-}
-
-function deleteComment(id){
-  let arr = getComments();
-  arr = arr.filter(x=>x.id !== id);
-  saveComments(arr);
-  renderComments();
-}
-
-/* helpers */
-function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] }); }
-
-/* handlers */
-addBtn.addEventListener('click', ()=>{
-  const name = document.getElementById('cName').value.trim();
-  const email= document.getElementById('cEmail').value.trim();
-  const text = document.getElementById('cText').value.trim();
-  if(!name || !email || !text){ alert('الرجاء ملء الاسم والبريد والتعليق.'); return; }
-  addComment(name,email,text);
-  document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cText').value='';
-  alert('شكراً! تم إضافة تعليقك.');
-});
-
-clearBtn.addEventListener('click', ()=>{
-  if(!admin){ alert('خاص بالمدير فقط.'); return; }
-  if(confirm('هل تريد مسح كل التعليقات؟')){ localStorage.removeItem(commentKey); renderComments(); }
-});
-
-/* initial render */
-renderComments();
 document.getElementById('year').textContent = new Date().getFullYear();
-
-/* Clicking small map toggles larger map section (optional) */
-const mini = document.getElementById('miniMap');
-mini && mini.addEventListener('click', ()=>{
-  const mapSection = document.getElementById('map');
-  if(mapSection.style.display === 'none' || mapSection.style.display === '') mapSection.style.display = 'block';
-  mapSection.scrollIntoView({behavior:'smooth'});
-});
 </script>
+
 </body>
 </html>
