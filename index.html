@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLC - Leader Learning Center</title>
+
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- خطوط Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: "Tajawal", sans-serif; margin: 0; direction: rtl; background-color: #f4f6fb; color: #333; }
+
+    /* رأس الصفحة */
+    header {
+      background: linear-gradient(135deg, #004aad, #d32f2f);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeIn 1.5s ease;
+    }
+    header img {
+      width: 120px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    nav {
+      background-color: #002f6c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background-color: #1976d2;
+      border-radius: 5px;
+    }
+
+    section { padding: 30px; max-width: 1000px; margin: auto; }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      animation: slideUp 1.2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    h2 { color: #004aad; border-right: 5px solid #d32f2f; padding-right: 10px; }
+
+    ul { line-height: 1.9; font-size: 1.1em; }
+
+    .branches { display: grid; gap: 15px; }
+    .branch { background: #f2f6ff; padding: 12px 15px; border-radius: 8px; border: 1px solid #ddd; }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    img { max-width: 100%; border-radius: 10px; }
+
+    /* روابط التواصل */
+    .social-icons a {
+      font-size: 25px;
+      margin: 0 12px;
+      transition: 0.3s;
+    }
+    .social-icons a:hover { transform: scale(1.2); }
+
+    .fa-facebook { color: #1877f2; }
+    .fa-instagram { color: #e4405f; }
+    .fa-whatsapp { color: #25d366; }
+
+    /* زر واتساب ثابت */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background-color: #25d366;
+      color: white;
+      font-size: 26px;
+      padding: 12px 14px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 100;
+      transition: 0.3s;
+    }
+    .whatsapp-float:hover { background-color: #1ebe57; transform: scale(1.1); }
+
+    /* الحركات */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://raw.githubusercontent.com/user/repo/main/logo.jpg" alt="LLC Logo" />
+  <h1>LLC - Leader Learning Center</h1>
+  <p>مدرسة الدعم في المواد واللغات</p>
+</header>
+
+<nav>
+  <a href="#about">عن المدرسة</a>
+  <a href="#courses">الدورات</a>
+  <a href="#branches">الفروع</a>
+  <a href="#contact">اتصل بنا</a>
+</nav>
+
+<section id="about">
+  <div class="card">
+    <h2>عن المدرسة</h2>
+    <p>
+      🎓 <strong>LLC - Leader Learning Center</strong> هو مركز تعليمي حديث متخصص في تقديم دروس الدعم لجميع المستويات الدراسية،
+      مع اعتماد أساليب تفاعلية حديثة لتطوير قدرات التلاميذ في الفهم، التحليل، والتعبير باللغات المختلفة.
+    </p>
+    <p>هدفنا هو بناء تلاميذ متفوقين أكاديميًا وواثقين في أنفسهم، من خلال متابعة فردية وتوجيه تربوي فعّال.</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/School_building.jpg" alt="مبنى المدرسة">
+  </div>
+</section>
+
+<section id="courses">
+  <div class="card">
+    <h2>المواد واللغات المتوفرة</h2>
+    <ul>
+      <li>📘 الرياضيات</li>
+      <li>📗 اللغة العربية</li>
+      <li>📙 اللغة الفرنسية</li>
+      <li>📕 اللغة الإنجليزية</li>
+      <li>🔬 العلوم الطبيعية</li>
+      <li>⚗ الفيزياء والكيمياء</li>
+    </ul>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="card">
+    <h2>فروعنا</h2>
+    <div class="branches">
+      <div class="branch">
+        <strong>LLC 1:</strong> الرقم 184 بلوك 16 رحمة 1 (السبعين)
+      </div>
+      <div class="branch">
+        <strong>LLC 2:</strong> الرقم 584 مقابل مقهى عادل، الرحمة 2 (الثمانين)
+      </div>
+      <p>📍 المدينة: الرحمة - دار بوعزة - الدار البيضاء</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card contact">
+    <h2>اتصل بنا</h2>
+    <p>📞 الهاتف: <a href="tel:+212681018261">+212 681-018261</a></p>
+    <p>✉ البريد الإلكتروني: <a href="mailto:leaderlearningcenter@gmail.com">leaderlearningcenter@gmail.com</a></p>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/share/1S1DgQh6rT/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.instagram.com/llc.casa?igsh=MWQ1ODNyb2RibDlvbw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/212681018261" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> LLC - Leader Learning Center | جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- زر واتساب عائم -->
+<a href="https://wa.me/212681018261" class="whatsapp-float" target="_blank" title="تواصل معنا على واتساب">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
